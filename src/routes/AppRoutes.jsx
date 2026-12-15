@@ -9,6 +9,8 @@ import About from '../pages/About'
 import Services from '../pages/Services'
 import Contact from '../pages/Contact'
 import Media from '../pages/Media'
+import Loans from '../pages/Loans'
+import LoanDetails from '../pages/LoanDetails'
 import { Link } from 'react-router-dom'
 
 export default function AppRoutes() {
@@ -20,7 +22,7 @@ export default function AppRoutes() {
       { opacity: 0, y: 10 },
       { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out', clearProps: 'opacity,transform' },
     )
-  }, { scope: pageRef, dependencies: [location.pathname] })
+  }, { scope: pageRef, dependencies: [location.pathname], revertOnUpdate: true })
   return (
     <div ref={pageRef} key={location.pathname}>
         <Routes location={location}>
@@ -29,6 +31,8 @@ export default function AppRoutes() {
         <Route path="properties" element={<Properties />} />
         <Route path="our-properties" element={<Navigate to="/properties" replace />} />
         <Route path="properties/:id" element={<PropertyDetails />} />
+        <Route path="loans" element={<Loans />} />
+        <Route path="loans/:slug" element={<LoanDetails />} />
         <Route path="about" element={<About />} />
         <Route path="our-story" element={<About />} />
         <Route path="services" element={<Services />} />

@@ -1,5 +1,6 @@
 import { Bath, BedDouble, CarFront, MapPin, Ruler } from 'lucide-react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { useEffect } from 'react'
 import { properties } from '../data/properties'
 import NearbyLocations from '../components/properties/NearbyLocations'
 import AmenitiesSection from '../components/properties/AmenitiesSection'
@@ -13,7 +14,20 @@ const DEFAULT_PROPERTY_HERO_VIDEO = 'https://fuepsqvuqoicrubvuemw.supabase.co/st
 
 export default function PropertyDetails() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const property = properties.find((item) => item.id === Number(id))
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key !== 'ArrowLeft' || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      const target = event.target
+      if (target instanceof HTMLElement && (target.isContentEditable || target.closest('input, textarea, select, button, a'))) return
+      event.preventDefault()
+      navigate('/properties')
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [navigate])
   if (!property) {
     return <div className="flex min-h-[520px] items-center justify-center bg-[#F7F8FA] px-5 text-center"><div><h1 className="text-3xl font-bold text-[#102440]">Property not found</h1><p className="mt-3 text-[#707B8C]">This property may no longer be available.</p><Link to="/properties" className="mt-6 inline-flex rounded-md bg-[#C9A044] px-5 py-3 text-sm font-bold text-white">Browse properties</Link></div></div>
   }

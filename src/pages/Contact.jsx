@@ -1,26 +1,24 @@
 import { Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
 import { useState } from 'react'
+import { createWhatsAppUrl, redirectToWhatsApp, WHATSAPP_DISPLAY_PHONE } from '../utils/whatsapp'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', mobile: '', email: '', interestedProperty: '', requirement: '', message: '' })
   const [error, setError] = useState('')
-  const [success, setSuccess] = useState('')
   const update = (key, value) => setForm((current) => ({ ...current, [key]: value }))
   function submit(event) {
     event.preventDefault()
     if (!form.name || !form.mobile || !form.email || !form.requirement || !form.message) {
       setError('Please complete all fields before sending.')
-      setSuccess('')
       return
     }
     if (!/^[0-9+\s-]{10,}$/.test(form.mobile)) {
       setError('Please enter a valid mobile number.')
-      setSuccess('')
       return
     }
     setError('')
-    setSuccess('Your details passed validation. CRM submission will be enabled when the API is connected.')
-    setForm({ name: '', mobile: '', email: '', interestedProperty: '', requirement: '', message: '' })
+    const enquiryMessage = `Hello, I would like to enquire about ${form.requirement}.\nName: ${form.name}\nMobile: ${form.mobile}\nEmail: ${form.email}\nInterested property: ${form.interestedProperty || 'Not specified'}\nMessage: ${form.message}`
+    redirectToWhatsApp(enquiryMessage)
   }
   return (
     <div className="bg-[#F7F8FA]">
@@ -34,10 +32,9 @@ export default function Contact() {
           <input className="form-input" value={form.requirement} onChange={(event) => update('requirement', event.target.value)} placeholder="Requirement" />
           <textarea className="form-input min-h-32 resize-y sm:col-span-2" value={form.message} onChange={(event) => update('message', event.target.value)} placeholder="Message" />
           {error && <p className="text-sm font-semibold text-red-600 sm:col-span-2">{error}</p>}
-          {success && <p className="text-sm font-semibold text-emerald-600 sm:col-span-2">{success}</p>}
-          <button className="rounded-md bg-[#C9A044] px-6 py-3 text-sm font-bold text-white sm:col-span-2 sm:w-fit">Send Message</button>
+          <button className="rounded-md bg-[#C9A044] px-6 py-3 text-sm font-bold text-white sm:col-span-2 sm:w-fit">Send via WhatsApp</button>
         </form></div>
-        <aside className="rounded-xl bg-[#102440] p-7 text-white"><h2 className="text-xl font-bold">Contact Information</h2><div className="mt-6 space-y-5 text-sm text-slate-200"><p className="flex gap-3"><Phone className="text-[#C9A044]" /> +91 98765 43210</p><p className="flex gap-3"><Mail className="text-[#C9A044]" /> info@goldenproperties.in</p><p className="flex gap-3"><MapPin className="text-[#C9A044]" /> Nashik, Maharashtra, India</p></div><a href="https://wa.me/919876543210" target="_blank" rel="noreferrer" className="mt-7 flex items-center justify-center gap-2 rounded-md bg-emerald-500 py-3 text-sm font-bold"><MessageCircle size={17} /> Chat on WhatsApp</a></aside>
+        <aside className="rounded-xl bg-[#102440] p-7 text-white"><h2 className="text-xl font-bold">Contact Information</h2><div className="mt-6 space-y-5 text-sm text-slate-200"><p className="flex gap-3"><Phone className="text-[#C9A044]" /> {WHATSAPP_DISPLAY_PHONE}</p><p className="flex gap-3"><Mail className="text-[#C9A044]" /> info@goldenproperties.in</p><p className="flex gap-3"><MapPin className="text-[#C9A044]" /> Nashik, Maharashtra, India</p></div><a href={createWhatsAppUrl('Hello, I would like to make an enquiry.')} target="_blank" rel="noreferrer" className="mt-7 flex items-center justify-center gap-2 rounded-md bg-emerald-500 py-3 text-sm font-bold"><MessageCircle size={17} /> Chat on WhatsApp</a></aside>
       </section>
       <section className="mx-auto max-w-[1380px] px-5 pb-16 lg:px-8"><div className="flex h-[320px] items-center justify-center rounded-xl border border-slate-200 bg-[linear-gradient(rgba(16,36,64,.04),rgba(16,36,64,.04)),url('https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1600&q=80')] bg-cover bg-center"><span className="rounded-lg bg-white px-5 py-3 text-sm font-bold text-[#102440] shadow-lg"><MapPin className="mr-2 inline text-[#C9A044]" /> Nashik Office Location</span></div></section>
     </div>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { createWhatsAppUrl } from '../../utils/whatsapp'
 
 const PRICE_MIN = 100000
 const PRICE_MAX = 50000000
@@ -142,7 +142,7 @@ export default function LoanCalculator({ initialPrice = 7500000 }) {
 
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-slate-100 pt-5">
             <div><small className="text-[#707B8C]">Loan Amount</small><strong className="block text-lg text-[#102440]">{rupees(calculation.principal)}</strong></div>
-            <Link to="/contact" className="flex items-center gap-2 rounded-md bg-[#C9A044] px-5 py-3 text-sm font-bold text-white">Discuss Your Loan Requirements <ArrowRight size={16} /></Link>
+            <a href={createWhatsAppUrl('Hello, I would like to discuss my home loan requirements.')} target="_blank" rel="noreferrer" className="flex items-center gap-2 rounded-md bg-[#C9A044] px-5 py-3 text-sm font-bold text-white">Discuss Your Loan Requirements <ArrowRight size={16} /></a>
           </div>
           <p className="mt-5 text-xs leading-5 text-[#707B8C]">EMI calculation is an estimate and does not represent a confirmed loan offer.</p>
         </div>

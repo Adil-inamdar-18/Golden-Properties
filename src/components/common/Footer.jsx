@@ -1,5 +1,6 @@
 import { Building2, Mail, MapPin, Phone, MessageCircle } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { createWhatsAppUrl, WHATSAPP_DISPLAY_PHONE } from '../../utils/whatsapp'
 
 export default function Footer() {
   return (
@@ -15,7 +16,7 @@ export default function Footer() {
         <div>
           <h3 className="footer-title">Quick Links</h3>
           <div className="mt-5 flex flex-col gap-3 text-sm text-slate-300">
-            <Link to="/">Home</Link><Link to="/properties">Properties</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/contact">Contact</Link>
+            <Link to="/">Home</Link><Link to="/properties">Properties</Link><Link to="/loans">Loans</Link><Link to="/about">About Us</Link><Link to="/services">Services</Link><Link to="/contact">Contact</Link>
           </div>
           <h3 className="footer-title mt-7">Our Services</h3>
           <div className="mt-4 flex flex-col gap-2 text-sm text-slate-300"><Link to="/services">Property Buying</Link><Link to="/services">Property Selling</Link><Link to="/services">Home Loans</Link></div>
@@ -29,10 +30,10 @@ export default function Footer() {
         <div>
           <h3 className="footer-title">Contact Information</h3>
           <div className="mt-5 space-y-4 text-sm text-slate-300">
-            <p className="flex gap-3"><Phone size={17} className="text-[#C9A044]" /> +91 98765 43210</p>
+            <p className="flex gap-3"><Phone size={17} className="text-[#C9A044]" /> {WHATSAPP_DISPLAY_PHONE}</p>
             <p className="flex gap-3"><Mail size={17} className="text-[#C9A044]" /> info@goldenproperties.in</p>
             <p className="flex gap-3"><MapPin size={17} className="text-[#C9A044]" /> Nashik, Maharashtra</p>
-            <a className="flex gap-3 text-emerald-400" href="https://wa.me/919876543210" target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a>
+            <a className="flex gap-3 text-emerald-400" href={createWhatsAppUrl('Hello, I would like to enquire about a property.')} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a>
           </div>
         </div>
       </div>

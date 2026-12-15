@@ -1,23 +1,49 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, Building2, ChevronDown, Menu, X } from 'lucide-react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { properties } from '../../data/properties'
+import { createWhatsAppUrl } from '../../utils/whatsapp'
 
 const links = [
-
-  ['/services', 'OUR SERVICES'],  ['/contact', 'CONTACT US'],
+  ['/loans', 'LOANS'],
+  ['/contact', 'CONTACT US'],
 ]
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [mobileMenuMounted, setMobileMenuMounted] = useState(false)
   const [propertiesOpen, setPropertiesOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const menuToggleRef = useRef(null)
   const location = useLocation()
   const solid = scrolled || location.pathname !== '/'
   useEffect(() => {
     setOpen(false)
     setPropertiesOpen(false)
   }, [location.pathname])
+
+  useEffect(() => {
+    if (open) {
+      setMobileMenuMounted(true)
+      return undefined
+    }
+    if (!mobileMenuMounted) return undefined
+    const timer = window.setTimeout(() => setMobileMenuMounted(false), 240)
+    return () => window.clearTimeout(timer)
+  }, [open, mobileMenuMounted])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setOpen(false)
+        menuToggleRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [open])
+
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24)
     handleScroll()
@@ -42,7 +68,7 @@ export default function Navbar() {
             <NavLink to="/properties" className={({ isActive }) => `nav-link inline-flex items-center gap-1.5 ${solid ? '' : '!text-white/90'} ${isActive ? 'nav-link-active' : ''}`}>
               OUR PROPERTIES <ChevronDown size={14} />
             </NavLink>
-            <div className="invisible absolute left-1/2 top-full z-50 w-80 -translate-x-1/2 pt-4 opacity-0 transition duration-200 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+            <div className="nav-dropdown absolute left-1/2 top-full z-50 w-80 pt-4">
               <div className="rounded-xl border border-slate-100 bg-white p-3 text-[#102440] shadow-[0_16px_40px_rgba(16,36,64,.18)]">
                 <p className="px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wider text-[#A1813C]">Explore our properties</p>
                 <div className="max-h-72 overflow-y-auto">
@@ -60,14 +86,14 @@ export default function Navbar() {
           {links.map(([to, label]) => (
             <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `nav-link ${solid ? '' : '!text-white/90'} ${isActive ? 'nav-link-active' : ''}`}>{label}</NavLink>
           ))}
-          <Link to="/contact" className="button-lift flex items-center gap-2 rounded-sm bg-[#C9A044] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#ae8733]">Enquire Now <ArrowUpRight size={16} /></Link>
+          <a href={createWhatsAppUrl('Hello, I would like to enquire about a property.')} target="_blank" rel="noreferrer" className="button-lift flex items-center gap-2 rounded-sm bg-[#C9A044] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#ae8733]">Enquire Now <ArrowUpRight size={16} /></a>
         </nav>
-        <button type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} className={`lg:hidden ${solid ? 'text-[#102440]' : 'text-white'}`} onClick={() => setOpen((value) => !value)}>
+        <button ref={menuToggleRef} type="button" aria-label={open ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={open} aria-controls="mobile-primary-navigation" className={`lg:hidden ${solid ? 'text-[#102440]' : 'text-white'}`} onClick={() => setOpen((value) => !value)}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
-      {open && (
-        <nav className="mobile-menu-enter absolute inset-x-0 top-full max-h-[calc(100vh-78px)] overflow-y-auto border-t border-slate-100 bg-[#FAF9F6] px-5 py-5 shadow-xl lg:hidden">
+      {mobileMenuMounted && (
+        <nav id="mobile-primary-navigation" aria-hidden={!open} inert={!open} className={`${open ? 'mobile-menu-enter' : 'mobile-menu-exit'} absolute inset-x-0 top-full max-h-[calc(100vh-78px)] overflow-y-auto border-t border-slate-100 bg-[#FAF9F6] px-5 py-5 shadow-xl lg:hidden`}>
           <div className="mx-auto flex max-w-[1380px] flex-col gap-1">
             <button type="button" aria-expanded={propertiesOpen} aria-controls="mobile-property-links" onClick={() => setPropertiesOpen((value) => !value)} className={`flex items-center justify-between rounded px-3 py-4 text-left text-sm font-semibold tracking-wide ${location.pathname.startsWith('/properties') ? 'bg-[#F5EBD1] text-[#102440]' : 'text-slate-700'}`}>
               <span>OUR PROPERTIES</span><ChevronDown size={16} className={`transition-transform ${propertiesOpen ? 'rotate-180' : ''}`} />
@@ -79,7 +105,7 @@ export default function Navbar() {
             {links.map(([to, label]) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `rounded px-3 py-4 text-sm font-semibold tracking-wide ${isActive ? 'bg-[#F5EBD1] text-[#102440]' : 'text-slate-700'}`}>{label}</NavLink>
             ))}
-            <Link to="/contact" className="button-lift mt-3 flex items-center justify-center gap-2 rounded-sm bg-[#C9A044] px-5 py-4 text-sm font-bold text-white">Enquire Now <ArrowUpRight size={16} /></Link>
+            <a href={createWhatsAppUrl('Hello, I would like to enquire about a property.')} target="_blank" rel="noreferrer" className="button-lift mt-3 flex items-center justify-center gap-2 rounded-sm bg-[#C9A044] px-5 py-4 text-sm font-bold text-white">Enquire Now <ArrowUpRight size={16} /></a>
           </div>
         </nav>
       )}

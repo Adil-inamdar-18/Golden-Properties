@@ -13,7 +13,7 @@ export default function HomeServices() {
           </div>
           <p className="max-w-2xl leading-7 text-[#707B8C]">From finding a home to exploring financing options, our team helps you understand the choices and move forward at your own pace.</p>
         </div>
-        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E8E3D8] bg-[#E8E3D8] sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-[#E8E3D8] bg-[#E8E3D8] sm:grid-cols-2 lg:grid-cols-3" data-stagger>
           {propertyServices.map(({ title, icon: Icon, description }, index) => (
             <article key={title} className="group bg-white p-6 transition-colors duration-300 hover:bg-[#FDFBF6] md:p-7">
               <div className="flex items-start justify-between">

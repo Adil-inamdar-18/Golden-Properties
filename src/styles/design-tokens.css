@@ -7,5 +7,7 @@
   --color-light-grey: #F3F4F5;
   --color-text: #1C2736;
   --color-muted: #777F89;
+  --font-display: "Playfair Display";
+  --font-body: "Inter";
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }

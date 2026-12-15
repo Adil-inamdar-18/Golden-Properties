@@ -13,7 +13,7 @@ export default function ExploreProperties() {
     <section className="bg-[#0A192B] py-20 text-white" data-reveal>
       <div className="mx-auto max-w-[1380px] px-5 lg:px-8">
         <div className="max-w-xl"><span className="text-xs font-bold uppercase tracking-[0.18em] text-[#C9A044]">Property Discovery</span><h2 className="mt-4 font-[Georgia,serif] text-4xl leading-tight md:text-5xl">Explore Our Properties</h2></div>
-        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">{discoveries.map((item) => (
+        <div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4" data-stagger>{discoveries.map((item) => (
           <Link key={item.title} to={`/properties${item.filter ? `?type=${encodeURIComponent(item.filter)}` : ''}`} className="premium-card group relative h-[420px] overflow-hidden rounded-xl">
             <img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-cover transition duration-[900ms] group-hover:scale-110" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0A192B]/95 via-[#102440]/20 to-transparent transition group-hover:via-[#102440]/35" />

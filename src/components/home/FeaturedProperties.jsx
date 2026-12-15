@@ -12,7 +12,7 @@ export default function FeaturedProperties() {
           <SectionHeading badge="Handpicked From CRM" title="Featured Properties" />
           <Link to="/properties" className="hidden items-center gap-2 text-sm font-bold text-[#C9A044] sm:flex">View All Properties <ArrowRight size={16} /></Link>
         </div>
-        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3">{properties.filter((property) => property.featured).map((property) => <PropertyCard key={property.id} property={property} />)}</div>
+        <div className="mt-9 grid gap-6 md:grid-cols-2 lg:grid-cols-3" data-stagger>{properties.filter((property) => property.featured).map((property) => <PropertyCard key={property.id} property={property} />)}</div>
       </div>
     </section>
   )

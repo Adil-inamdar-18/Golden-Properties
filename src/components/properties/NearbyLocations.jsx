@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { nearbyLocationsByCity } from '../../data/nearbyLocations'
+import { createWhatsAppUrl } from '../../utils/whatsapp'
 
 export default function NearbyLocations({ location, destinations = nearbyLocationsByCity[location] || [] }) {
   const [activeIndex, setActiveIndex] = useState()
@@ -56,7 +56,7 @@ export default function NearbyLocations({ location, destinations = nearbyLocatio
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#D8C6F2]">Explore the area</p>
           <h2 className="mt-3 font-[Georgia,serif] text-3xl text-[#F4EEFF] sm:text-4xl">Nearby Locations</h2>
           <p className="mt-4 max-w-xl text-sm leading-6 text-[#D8C6F2]">Nearby highlights for {location || 'this area'} will be added soon. Contact us for verified location information.</p>
-          <Link to="/contact" className="nearby-enquire-button mt-6 inline-flex min-h-10 items-center justify-center rounded-full bg-[#966BFC] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#A984FF]">Enquire Now</Link>
+          <a href={createWhatsAppUrl(`Hello, I would like to know more about properties near ${location || 'this area'}.`)} target="_blank" rel="noreferrer" className="nearby-enquire-button mt-6 inline-flex min-h-10 items-center justify-center rounded-full bg-[#966BFC] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#A984FF]">Enquire Now</a>
         </div>
       </section>
     )
@@ -97,7 +97,7 @@ export default function NearbyLocations({ location, destinations = nearbyLocatio
         <div className="mt-8 flex flex-col-reverse items-center justify-between gap-6 border-t border-white/15 pt-6 sm:flex-row">
           <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
             <span className="text-sm text-[#E4D9F4]">Interested to know more?</span>
-            <Link to="/contact" className="nearby-enquire-button inline-flex min-h-10 items-center justify-center rounded-full bg-[#966BFC] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#A984FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Enquire Now</Link>
+            <a href={createWhatsAppUrl(`Hello, I would like to know more about properties near ${location || 'this area'}.`)} target="_blank" rel="noreferrer" className="nearby-enquire-button inline-flex min-h-10 items-center justify-center rounded-full bg-[#966BFC] px-5 py-2 text-xs font-semibold text-white transition hover:bg-[#A984FF] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Enquire Now</a>
           </div>
 
           <div className="flex items-center gap-4">

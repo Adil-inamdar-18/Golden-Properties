@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { createWhatsAppUrl } from '../../utils/whatsapp'
 
 export default function FinalCta() {
   return (
@@ -10,7 +11,7 @@ export default function FinalCta() {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A044]">Begin Your Journey</p>
         <h2 className="mx-auto mt-5 max-w-4xl font-[Georgia,serif] text-4xl leading-tight md:text-6xl">Your Next Chapter Starts With The Right Property.</h2>
         <p className="mx-auto mt-5 max-w-2xl text-slate-200">Let Golden Properties help you discover the right property and make the right decision.</p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/properties" className="flex items-center gap-2 rounded-sm bg-[#C9A044] px-6 py-4 text-sm font-bold">Explore Properties <ArrowRight size={17} /></Link><Link to="/contact" className="rounded-sm border border-white/50 px-6 py-4 text-sm font-bold">Contact Our Team</Link></div>
+        <div className="mt-8 flex flex-wrap justify-center gap-3"><Link to="/properties" className="flex items-center gap-2 rounded-sm bg-[#C9A044] px-6 py-4 text-sm font-bold">Explore Properties <ArrowRight size={17} /></Link><a href={createWhatsAppUrl('Hello, I would like to speak with the Golden Properties team.')} target="_blank" rel="noreferrer" className="rounded-sm border border-white/50 px-6 py-4 text-sm font-bold">Contact Our Team</a></div>
       </div>
     </section>
   )

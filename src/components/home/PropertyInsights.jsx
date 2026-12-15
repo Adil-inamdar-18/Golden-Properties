@@ -13,7 +13,7 @@ export default function PropertyInsights() {
           </div>
           <Link to="/media" className="inline-flex items-center gap-2 text-sm font-bold text-[#9B7A31]">All insights <ArrowRight size={16} /></Link>
         </div>
-        <div className="mt-9 grid gap-6 md:grid-cols-3">
+        <div className="mt-9 grid gap-6 md:grid-cols-3" data-stagger>
           {propertyInsights.map((insight) => (
             <Link to="/media" key={insight.title} className="premium-card group overflow-hidden rounded-xl border border-slate-100 bg-white">
               <div className="h-56 overflow-hidden"><img src={insight.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>

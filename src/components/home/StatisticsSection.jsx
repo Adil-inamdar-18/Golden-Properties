@@ -1,35 +1,41 @@
 import { Award, Building2, KeyRound, Users } from 'lucide-react'
-import { useEffect, useRef } from 'react'
-import { gsap, ScrollTrigger } from '../../animations/gsapConfig'
+import { useRef } from 'react'
+import { gsap, useGSAP } from '../../animations/gsapConfig'
 import { statistics } from '../../data/statistics'
 
 const icons = { building: Building2, users: Users, key: KeyRound, award: Award }
 
 export default function StatisticsSection() {
   const sectionRef = useRef(null)
-  useEffect(() => {
+  useGSAP(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const context = gsap.context(() => {
-      gsap.utils.toArray('[data-stat-number]').forEach((element) => {
+    const elements = gsap.utils.toArray('[data-stat-number]')
+
+    if (reduced) {
+      elements.forEach((element) => {
         const target = Number(element.dataset.statNumber)
-        if (reduced) {
-          element.textContent = `${target.toLocaleString('en-IN')}+`
-          return
-        }
-        const counter = { value: 0 }
-        gsap.to(counter, {
-          value: target,
-          duration: 1.6,
-          ease: 'power2.out',
-          scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', once: true },
-          onUpdate: () => {
-            element.textContent = `${Math.round(counter.value).toLocaleString('en-IN')}+`
-          },
-        })
+        element.textContent = `${target.toLocaleString('en-IN')}+`
       })
-    }, sectionRef)
-    return () => context.revert()
-  }, [])
+      return
+    }
+
+    const timeline = gsap.timeline({
+      scrollTrigger: { trigger: sectionRef.current, start: 'top 82%', once: true },
+    })
+    elements.forEach((element) => {
+      const target = Number(element.dataset.statNumber)
+      const counter = { value: 0 }
+      timeline.to(counter, {
+        value: target,
+        duration: 1.6,
+        ease: 'power2.out',
+        onUpdate: () => {
+          element.textContent = `${Math.round(counter.value).toLocaleString('en-IN')}+`
+        },
+      }, 0)
+    })
+  }, { scope: sectionRef })
+
   return (
     <section ref={sectionRef} className="pt-20" data-reveal>
       <div className="mx-auto grid max-w-[1380px] grid-cols-2 px-5 md:grid-cols-4 lg:px-8">

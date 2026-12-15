@@ -1,44 +1,38 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, MapPin, Ruler } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { gsap } from '../../animations/gsapConfig'
+import { gsap, useGSAP } from '../../animations/gsapConfig'
 import { properties } from '../../data/properties'
 import { formatCurrency } from '../../utils/formatCurrency'
 
 export default function FeaturedPropertyShowcase() {
   const featured = properties.filter((property) => property.featured)
   const [active, setActive] = useState(0)
+  const sectionRef = useRef(null)
   const imageRef = useRef(null)
   const contentRef = useRef(null)
   const property = featured[active] || properties[0]
 
   function change(direction) {
-    const next = (active + direction + featured.length) % featured.length
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setActive(next)
-      return
-    }
-    gsap.timeline({ onComplete: () => setActive(next) })
-      .to([imageRef.current, contentRef.current], { opacity: 0, y: 12, duration: 0.22, stagger: 0.04, ease: 'power2.in' })
-      .set([imageRef.current, contentRef.current], { y: -8 })
+    const count = Math.max(featured.length, 1)
+    setActive((current) => (current + direction + count) % count)
   }
 
-  useEffect(() => {
-    if (property && imageRef.current && contentRef.current) {
-      gsap.fromTo([imageRef.current, contentRef.current],
-        { opacity: 0, y: 18 },
-        { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: 'power3.out', overwrite: true },
-      )
-    }
-  }, [active])
+  useGSAP(() => {
+    if (!property || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    gsap.fromTo([imageRef.current, contentRef.current],
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.56, stagger: 0.07, ease: 'power3.out', clearProps: 'opacity,transform' },
+    )
+  }, { scope: sectionRef, dependencies: [active], revertOnUpdate: true })
 
   return (
-    <section className="bg-[#091728] py-20 text-white" data-reveal>
+    <section ref={sectionRef} className="bg-[#091728] py-20 text-white" data-reveal>
       <div className="mx-auto max-w-[1380px] px-5 lg:px-8">
         <div className="mb-10 flex items-end justify-between"><div><p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C9A044]">Signature Collection</p><h2 className="mt-4 font-[Georgia,serif] text-4xl md:text-5xl">Discover Exceptional Properties.</h2></div><Link to="/properties" className="hidden text-sm font-bold text-[#C9A044] sm:block">Explore All Properties</Link></div>
         <div className="grid items-center gap-8 lg:grid-cols-[1.32fr_.68fr]">
-          <div ref={imageRef} className="relative h-[480px] overflow-hidden md:h-[620px]">
-            <img key={property.id} src={property.image} alt={property.name} className="h-full w-full object-cover" />
+          <div ref={imageRef} className="group relative h-[480px] overflow-hidden md:h-[620px]">
+            <img key={property.id} src={property.image} alt={property.name} loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
             <span className="absolute left-5 top-5 rounded-sm bg-[#C9A044] px-4 py-2 text-xs font-bold">Featured</span>
           </div>
           <div ref={contentRef} className="lg:px-8">

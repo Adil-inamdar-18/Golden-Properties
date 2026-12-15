@@ -9,7 +9,7 @@ export default function Media() {
       </section>
       <section className="mx-auto max-w-[1380px] px-5 py-20 lg:px-8" data-reveal>
         <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#C9A044]">Latest Stories</p>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">{propertyInsights.map((item) => <article key={item.title} className="premium-card overflow-hidden rounded-sm bg-white"><div className="h-[280px] overflow-hidden"><img src={item.image} alt="" loading="lazy" className="h-full w-full object-cover transition duration-700 hover:scale-105" /></div><div className="p-6"><p className="text-xs font-bold uppercase tracking-wider text-[#C9A044]">{item.category}</p><h2 className="mt-3 font-[Georgia,serif] text-2xl text-[#102440]">{item.title}</h2><p className="mt-3 text-sm leading-6 text-[#707B8C]">{item.description}</p></div></article>)}</div>
+        <div className="mt-8 grid gap-6 md:grid-cols-3" data-stagger>{propertyInsights.map((item) => <article key={item.title} className="premium-card overflow-hidden rounded-sm bg-white"><div className="h-[280px] overflow-hidden"><img src={item.image} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-700 hover:scale-105" /></div><div className="p-6"><p className="text-xs font-bold uppercase tracking-wider text-[#C9A044]">{item.category}</p><h2 className="mt-3 font-[Georgia,serif] text-2xl text-[#102440]">{item.title}</h2><p className="mt-3 text-sm leading-6 text-[#707B8C]">{item.description}</p></div></article>)}</div>
       </section>
     </div>
   )
