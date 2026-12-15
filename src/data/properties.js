@@ -1,0 +1,61 @@
+export const properties = [
+  {
+    id: 1, name: 'Premium 3 BHK Apartment', type: 'Flat / Apartment', location: 'Nashik',
+    area: 1450, price: 6500000, featured: true, bedrooms: 3, bathrooms: 2, parking: 1,
+    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85',
+    ],
+    description: 'A thoughtfully designed premium apartment with spacious rooms, abundant natural light and modern finishes in a well-connected Nashik neighborhood.',
+    amenities: ['Swimming Pool', 'Gymnasium', 'Children’s Play Area', '24/7 Security', 'Power Backup', 'Lift'],
+  },
+  {
+    id: 2, name: 'Luxury Independent Bungalow', type: 'Bungalow', location: 'Nashik',
+    area: 2400, price: 12500000, featured: true, bedrooms: 4, bathrooms: 4, parking: 2,
+    image: 'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+    ],
+    description: 'An elegant independent bungalow combining privacy, expansive living spaces and premium construction in a peaceful residential setting.',
+    amenities: ['Private Garden', 'Covered Parking', 'Modular Kitchen', 'CCTV', 'Terrace', 'Servant Room'],
+  },
+  {
+    id: 3, name: 'Modern Commercial Space', type: 'Commercial', location: 'Nashik',
+    area: 1800, price: 8500000, featured: true, bedrooms: 0, bathrooms: 2, parking: 3,
+    image: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+    gallery: [
+      'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
+      'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85',
+    ],
+    description: 'A high-visibility commercial property with flexible floor planning, excellent connectivity and modern building amenities.',
+    amenities: ['High-Speed Lift', 'Central AC', '24/7 Security', 'Conference Room', 'Power Backup', 'Visitor Parking'],
+  },
+  {
+    id: 4, name: 'Serene Garden Villa', type: 'Villa', location: 'Pune', area: 3200, price: 22000000,
+    featured: false, bedrooms: 4, bathrooms: 5, parking: 3,
+    image: 'https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85',
+    gallery: ['https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1200&q=85'],
+    description: 'A serene luxury villa with landscaped gardens, premium interiors and ample space for comfortable family living.',
+    amenities: ['Private Pool', 'Garden', 'Smart Home', 'Home Theatre', 'Gym', 'Solar Power'],
+  },
+  {
+    id: 5, name: 'Prime Residential Plot', type: 'Residential Plot', location: 'Mumbai', area: 2200, price: 9500000,
+    featured: false, bedrooms: 0, bathrooms: 0, parking: 0,
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85',
+    gallery: ['https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85'],
+    description: 'A well-located residential plot with clear documentation, road access and excellent future development potential.',
+    amenities: ['Clear Title', 'Road Access', 'Water Supply', 'Electricity', 'Gated Community'],
+  },
+  {
+    id: 6, name: 'Contemporary Row House', type: 'Row House', location: 'Pune', area: 1680, price: 7800000,
+    featured: false, bedrooms: 3, bathrooms: 3, parking: 2,
+    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85',
+    gallery: ['https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85'],
+    description: 'A contemporary row house offering efficient layouts, modern amenities and a friendly community environment.',
+    amenities: ['Club House', 'Park', 'CCTV', 'Covered Parking', 'Power Backup'],
+  },
+]

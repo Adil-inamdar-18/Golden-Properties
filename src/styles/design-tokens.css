@@ -1,0 +1,11 @@
+:root {
+  --color-navy: #102440;
+  --color-dark-navy: #091728;
+  --color-gold: #C9A044;
+  --color-champagne: #D9C18A;
+  --color-warm-white: #FAF9F6;
+  --color-light-grey: #F3F4F5;
+  --color-text: #1C2736;
+  --color-muted: #777F89;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
