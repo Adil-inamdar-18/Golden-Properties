@@ -20,14 +20,14 @@ export default function PropertyDetails() {
   const heroVideoUrl = property.videoUrl || DEFAULT_PROPERTY_HERO_VIDEO
   return (
     <div className="bg-[#F7F8FA] pb-0">
-      <section className="relative flex min-h-[78svh] items-end overflow-hidden bg-[#091728]">
+      <section className="relative flex min-h-[87svh] items-end overflow-hidden bg-[#091728]">
         <video key={heroVideoUrl} autoPlay muted loop playsInline poster={property.image} className="absolute inset-0 h-full w-full object-cover" aria-label={`${property.name} property video`}><source src={heroVideoUrl} type="video/mp4" /></video>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(9,23,40,.12),rgba(9,23,40,.82))]" />
         <div className="relative mx-auto w-full max-w-[1380px] px-5 pb-32 lg:px-8 md:pb-36">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9C18A]">{property.type}</p>
-          <h1 className="mt-4 max-w-4xl font-[Georgia,serif] text-5xl text-white md:text-7xl">{property.name}</h1>
+          {/* <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#D9C18A]">{property.type}</p> */}
+          {/* <h1 className="mt-4 max-w-4xl font-[Georgia,serif] text-5xl text-white md:text-7xl">{property.name}</h1> */}
         </div>
-        <div className="absolute inset-x-0 bottom-0 bg-[#102440]/80 text-white backdrop-blur-sm">
+        <div className="absolute  inset-x-0  bg-[#102440]/80 text-white backdrop-blur-sm">
           <div className="mx-auto grid max-w-[1380px] grid-cols-3 divide-x divide-white/30 px-2 sm:px-5 lg:px-8">
             <div className="px-2 py-4 text-center sm:px-5 md:py-5">
               <p className="text-[10px] font-medium text-white/75 sm:text-sm">Location</p>
